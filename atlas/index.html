@@ -158,6 +158,24 @@ h1{margin:0;font:800 clamp(54px,11vw,118px)/.88 var(--f-display);letter-spacing:
 .film b,.eat b,.note b{font:600 10.5px var(--f-mono);letter-spacing:.12em;margin-right:8px;color:var(--ink)}
 .note{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
 .mapl{display:inline-block;margin-top:8px;font:500 12px var(--f-mono);color:var(--ink);text-underline-offset:3px}
+.rtbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rtbtn{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:600 12px/1 var(--f-mono);text-decoration:none}
+.rtbtn:hover,.day.sel .rtbtn{border-color:var(--c,var(--ink))}
+details.rt{margin-top:8px}
+details.rt summary{cursor:pointer;list-style:none;padding:4px 0;font:500 12px var(--f-mono);color:var(--ink-2)}
+details.rt summary::-webkit-details-marker{display:none}
+details.rt summary::before{content:"\25B8  "}
+details.rt[open] summary::before{content:"\25BE  "}
+.rtl{list-style:none;margin:4px 0 0;padding:0}
+.rtl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.rtn{width:20px;height:20px;border-radius:50%;background:var(--c,var(--ink));color:var(--bg);font:700 11px/20px var(--f-mono);text-align:center}
+.rtl li.rtbase .rtn{background:var(--surface-2);color:var(--ink-2)}
+.rtl li.rtsep{grid-template-columns:22px minmax(0,1fr);color:var(--ink-2);font-style:italic}
+.rtk{display:flex;gap:12px;font:500 12px var(--f-mono)}
+.rtk a{color:var(--ink);text-underline-offset:3px;padding:4px 0}
+.rtnote{margin:6px 0 0;font:400 11.5px/1.45 var(--f-body);color:var(--ink-3)}
+.badge{font:700 10.5px var(--f-mono);fill:var(--bg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dayline{fill:none;stroke:var(--c,var(--ink));stroke-width:3px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 7;vector-effect:non-scaling-stroke;pointer-events:none}
 
 /* sections */
 section.block{margin-top:64px}
@@ -650,6 +668,8 @@ const HOTEL_ORIGIN = "321 W 35th St, New York, NY 10001";
 
 const HOTEL_DIST = {"vessel":{"q":"Vessel, Hudson Yards, New York, NY"},"ktown":{"q":"Koreatown, W 32nd St, New York, NY"},"times":{"q":"Times Square, New York, NY"},"bryant":{"q":"Bryant Park Winter Village, New York, NY"},"summit":{"q":"Summit One Vanderbilt, New York, NY"},"rock":{"q":"Rockefeller Center Christmas Tree, New York, NY"},"fifth":{"q":"5th Ave & 50th St, New York, NY"},"soho":{"q":"SoHo, New York, NY","ride":[20,"C or E from 34 St–Penn Station to Spring St"]},"chinatown":{"q":"Chinatown, New York, NY","ride":[30,"A, C or E to Canal St, then a short walk"]},"dumbo":{"q":"DUMBO, Brooklyn, NY","ride":[30,"A or C to High St, then a short walk"]},"sif":{"q":"Whitehall Terminal, Staten Island Ferry, New York, NY","ride":[30,"1 from 34 St–Penn Station (7th Ave) to South Ferry"]},"vesey":{"q":"Battery Park City Ferry Landing, Vesey St, New York, NY","ride":[30,"E from 34 St–Penn Station to World Trade Center, then a 10-minute walk west"]},"little":{"q":"Little Island, Pier 55, New York, NY"},"chelsea":{"q":"Chelsea Market, 75 9th Ave, New York, NY"},"apollo":{"q":"Apollo Bagels, 224 W 35th St, New York, NY"},"paradiso":{"q":"Café Paradiso, 144 W 65th St, New York, NY","ride":[20,"1 from 34 St–Penn Station (7th Ave) to 66 St–Lincoln Center"]},"bethesda":{"q":"Bethesda Terrace, Central Park, New York, NY","ride":[35,"C from 34 St–Penn Station to 72 St, then a 15-minute walk through the park"]},"adels":{"q":"Adels Famous Halal Food, 1221 6th Ave, New York, NY"},"tram":{"q":"Roosevelt Island Tramway, 2nd Ave & E 60th St, New York, NY","ride":[25,"N or R from 34 St–Herald Sq to Lexington Av/59 St, then a 5-minute walk east"]},"pls":{"q":"Pizza Loves Sauce, 147 E Houston St, New York, NY","ride":[25,"F from 34 St–Herald Sq to Lower East Side–2 Av, then a 5-minute walk"]}};
 
+const ROUTE = {"2026-12-05":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["stanford","Stanford Main Quad","Main Quad, Stanford University, Stanford, CA"],["sjpark","Christmas in the Park, San Jose","Christmas in the Park, Plaza de Cesar Chavez, San Jose, CA"],[null,"Dinner at Pav Bhaji and More","Pav Bhaji and More, 750 S Bernardo Ave, Sunnyvale, CA"]]},"2026-12-06":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["scruz","Santa Cruz Wharf","Santa Cruz Wharf, Santa Cruz, CA"],["sharkfin","Shark Fin Cove at sunset","Shark Fin Cove, Davenport, CA"]]},"2026-12-07":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["google","Google campus, Mountain View","Googleplex, 1600 Amphitheatre Pkwy, Mountain View, CA"],["apple","Apple Park Visitor Center","Apple Park Visitor Center, 10600 N Tantau Ave, Cupertino, CA"],["nvidia","NVIDIA Endeavor and Voyager, a drive-by","NVIDIA Headquarters, 2788 San Tomas Expy, Santa Clara, CA"],[null,"Dinner at Mylapore","Mylapore, 1025 W El Camino Real, Sunnyvale, CA"]]},"2026-12-08":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],[null,"El Portal Supercharger, charge to full","Tesla Supercharger, 11136 CA-140, El Portal, CA"],[null,"Yosemite Valley Lodge, check in","Yosemite Valley Lodge, Yosemite National Park, CA"],["yos","Tunnel View at golden hour","Tunnel View, Yosemite National Park, CA"]]},"2026-12-09":{"m":"d","s":[["H","Yosemite Valley Lodge","Yosemite Valley Lodge, Yosemite National Park, CA"],[null,"Bridalveil Fall","Bridalveil Fall, Yosemite National Park, CA"],[null,"Cook’s Meadow loop","Cook’s Meadow, Yosemite Valley, CA"],[null,"El Capitan Meadow after dark","El Capitan Meadow, Yosemite National Park, CA"]]},"2026-12-10":{"m":"d","s":[["H","Yosemite Valley Lodge","Yosemite Valley Lodge, Yosemite National Park, CA"],["yos","Tunnel View sunrise, optional","Tunnel View, Yosemite National Park, CA"],[null,"El Portal Supercharger, top up","Tesla Supercharger, 11136 CA-140, El Portal, CA"],["H","Home, Sunnyvale","Sunnyvale, CA"]]},"2026-12-11":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],[null,"SFO, AA 148 at 4:05 p.m.","San Francisco International Airport, CA"],["~","Fly to JFK, lands 12:30 a.m. Saturday"],["H","JFK Airport","John F. Kennedy International Airport, Queens, NY"],["H","Hampton Inn NY-JFK","Hampton Inn New York JFK, 144-10 135th Ave, Jamaica, NY"]]},"2026-12-12":{"m":"r","s":[["hotel","Hotel, EVEN Times Square South","321 W 35th St, New York, NY 10001"],["apollo","Apollo Bagels","Apollo Bagels, 224 W 35th St, New York, NY"],["chelsea","High Line and Chelsea Market","Chelsea Market, 75 9th Ave, New York, NY"],["hotel","Hotel, check in at 3","321 W 35th St, New York, NY 10001"],["paradiso","Café Paradiso, Lincoln Center","Café Paradiso, 144 W 65th St, New York, NY"],["bethesda","Bethesda Terrace and Bow Bridge, golden hour","Bethesda Terrace, Central Park, New York, NY"],["ktown","Koreatown dinner","Koreatown, W 32nd St, New York, NY"]]},"2026-12-13":{"m":"r","s":[["hotel","Hotel, EVEN Times Square South","321 W 35th St, New York, NY 10001"],["vessel","Vessel, 11:00 entry","Vessel, Hudson Yards, New York, NY","w"],["little","Little Island","Little Island, Pier 55, New York, NY","d"],["hotel","Hotel, rest and change","321 W 35th St, New York, NY 10001","d"],["dumbo","Brooklyn Bridge Park, DUMBO, golden hour","Brooklyn Bridge Park, Brooklyn, NY","d"]]},"2026-12-14":{"m":"r","s":[["hotel","Hotel, EVEN Times Square South","321 W 35th St, New York, NY 10001"],["fifth","Fifth Avenue at 57th St","5th Ave & 57th St, New York, NY"],["rock","Rockefeller Center tree","Rockefeller Center Christmas Tree, New York, NY"],["summit","Summit One Vanderbilt, 5:30 p.m.","Summit One Vanderbilt, New York, NY"],["adels","Adel’s Famous Halal Food, 6th Ave","Adels Famous Halal Food, 1221 6th Ave, New York, NY"],["tram","Roosevelt Island Tram, night ride","Roosevelt Island Tramway, 2nd Ave & E 60th St, New York, NY"]]},"2026-12-15":{"m":"r","s":[["hotel","Hotel, EVEN Times Square South","321 W 35th St, New York, NY 10001"],["vesey","NYC Ferry, Vesey St landing, to St. George","Battery Park City Ferry Landing, Vesey St, New York, NY"],["pls","Pizza Loves Sauce, lunch","Pizza Loves Sauce, 147 E Houston St, New York, NY"],["hotel","Hotel, pack","321 W 35th St, New York, NY 10001"],["times","Times Square, optional stroll","Times Square, New York, NY","w"]]},"2026-12-16":{"m":"r","s":[["hotel","Hotel, leave about 6:15 a.m.","321 W 35th St, New York, NY 10001"],[null,"LaGuardia, AA 3164 at 9:00 a.m.","LaGuardia Airport, Queens, NY","d"],["~","Fly to O’Hare, lands 11:02 a.m."],["H","O’Hare Airport","O’Hare International Airport, Chicago, IL"],["H","Hilton Garden Inn, drop the bags","Hilton Garden Inn Chicago Downtown Magnificent Mile, 10 E Grand Ave, Chicago, IL"],[null,"Magnificent Mile holiday windows","Magnificent Mile, N Michigan Ave, Chicago, IL","w"],[null,"360 Chicago, about 3:30 p.m.","360 CHICAGO, 875 N Michigan Ave, Chicago, IL","w"]]},"2026-12-17":{"m":"r","s":[["H","Hilton Garden Inn, leave about 8:15 a.m.","Hilton Garden Inn Chicago Downtown Magnificent Mile, 10 E Grand Ave, Chicago, IL"],[null,"O’Hare, AA 1253 at 11:50 a.m.","O’Hare International Airport, Chicago, IL","d"],["~","Fly to SFO, lands 3:08 p.m."],["H","SFO","San Francisco International Airport, CA"],["H","Home, Sunnyvale","Sunnyvale, CA","d"]]},"2026-12-18":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["sf","Ghirardelli Square","Ghirardelli Square, 900 North Point St, San Francisco, CA"],[null,"Ferry Building, lunch","Ferry Building, 1 Ferry Building, San Francisco, CA"],["gg","Battery Spencer at sunset","Battery Spencer, Sausalito, CA"],["H","Home, Sunnyvale","Sunnyvale, CA"]]},"2026-12-20":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["H","Holiday Inn Express Glendale, check in","1001 E Colorado St, Glendale, CA"],["la","Griffith Observatory","Griffith Observatory, Los Angeles, CA"]]},"2026-12-21":{"m":"d","s":[["H","Holiday Inn Express Glendale","1001 E Colorado St, Glendale, CA"],[null,"Catalina Express, Long Beach","Catalina Express, 320 Golden Shore, Long Beach, CA"],["~","Ferry to Avalon, last ferry back"],["catalina","Avalon","Avalon, Catalina Island, CA"]]},"2026-12-22":{"m":"d","s":[["H","Holiday Inn Express Glendale","1001 E Colorado St, Glendale, CA"],["la","Universal Studios Hollywood","Universal Studios Hollywood, 100 Universal City Plaza, Universal City, CA"],[null,"Dinner at CityWalk","Universal CityWalk Hollywood, Universal City, CA"]]},"2026-12-23":{"m":"d","s":[["H","Holiday Inn Express Glendale","1001 E Colorado St, Glendale, CA"],[null,"Rodeo Drive","Rodeo Drive, Beverly Hills, CA"],[null,"Hotel del Coronado, sunset","Hotel del Coronado, 1500 Orange Ave, Coronado, CA"],["H","Holiday Inn Express National City, check in","1645 E Plaza Blvd, National City, CA"],["sd","Gaslamp Quarter or Old Town, dinner","Gaslamp Quarter, San Diego, CA"]]},"2026-12-24":{"m":"d","s":[["H","Holiday Inn Express National City","1645 E Plaza Blvd, National City, CA"],[null,"La Jolla Cove","La Jolla Cove, San Diego, CA"],[null,"Torrey Pines overlook","Torrey Pines State Natural Reserve, La Jolla, CA"],[null,"Sunset Cliffs at sunset","Sunset Cliffs Natural Park, San Diego, CA"]]},"2026-12-25":{"m":"d","s":[["H","Holiday Inn Express National City","1645 E Plaza Blvd, National City, CA"],[null,"Hotel del Coronado, beach walk","Hotel del Coronado, 1500 Orange Ave, Coronado, CA"],["H","Home, Sunnyvale","Sunnyvale, CA"]]},"2026-12-27":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],[null,"Lunch at Ulavacharu Tiffins","Ulavacharu Tiffins, 3530 El Camino Real, Santa Clara, CA"],[null,"Valley Fair","Westfield Valley Fair, 2855 Stevens Creek Blvd, Santa Clara, CA"],[null,"Santana Row","Santana Row, San Jose, CA"]]},"2026-12-29":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],[null,"Placerville, the usual stop","Placerville, CA"],[null,"Emerald Bay overlook","Emerald Bay State Park, CA"],["tahoe","South Lake Tahoe, lunch and Supercharger","Tesla Supercharger, South Lake Tahoe, CA"],["H","Home, Sunnyvale","Sunnyvale, CA"]]},"2026-12-31":{"m":"d","s":[["H","Home, Sunnyvale","Sunnyvale, CA"],["monterey","Cannery Row, Monterey","Cannery Row, Monterey, CA"],[null,"Bixby Bridge","Bixby Creek Bridge, Big Sur, CA"],["carmel","Carmel-by-the-Sea, lunch","Carmel-by-the-Sea, CA"],["pebble","Lone Cypress, 17-Mile Drive","Lone Cypress, 17-Mile Drive, Pebble Beach, CA"],[null,"New Year’s Eve dinner in Carmel","Carmel-by-the-Sea, CA"],["H","Home, Sunnyvale","Sunnyvale, CA"]]}};
+
 const TABS = [["usa","Big picture"],["west","California"],["bay","Bay Area"],["man","Manhattan"]];
 
 const state = {map:'west', day:-1, ideas:false, idea:null, u:1, share:true, dist:true};
@@ -665,6 +685,53 @@ function gmUrl(g){
   if(!g) return null;
   if(g.q) return 'https://www.google.com/maps/search/?api=1&query=' + enc(g.q);
   return 'https://www.google.com/maps/dir/?api=1&destination=' + enc(g.dest) + (g.origin ? '&origin=' + enc(g.origin) : '') + '&travelmode=driving';
+}
+const RT_MODE = {d:'driving', w:'walking', r:'transit'};
+const gPin = q => 'https://www.google.com/maps/search/?api=1&query=' + enc(q);
+const gDir = (a, b, m) => 'https://www.google.com/maps/dir/?api=1&origin=' + enc(a) + '&destination=' + enc(b) + '&travelmode=' + RT_MODE[m];
+const aPin = q => 'https://maps.apple.com/?q=' + enc(q);
+const aDir = (a, b, m) => 'https://maps.apple.com/?saddr=' + enc(a) + '&daddr=' + enc(b) + '&dirflg=' + m;
+/* A flight or ferry breaks the chain. Each chain is cut into parts of at most 5 stops, because Google takes
+   3 waypoints between an origin and a destination in a phone browser link. */
+function rtParts(list){
+  const chains = []; let cur = [];
+  list.forEach(e => { if(e[0] === '~'){ if(cur.length) chains.push(cur); cur = []; } else cur.push(e); });
+  if(cur.length) chains.push(cur);
+  const parts = [];
+  chains.forEach(c => { for(let i = 0; i < c.length - 1; i += 4){ parts.push(c.slice(i, i + 5)); if(i + 5 >= c.length) break; } });
+  return parts;
+}
+function gWhole(p, m){
+  const mid = p.slice(1, -1).map(e => enc(e[2])).join('%7C');
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + enc(p[0][2]) + '&destination=' + enc(p[p.length - 1][2]) + (mid ? '&waypoints=' + mid : '') + '&travelmode=' + RT_MODE[m];
+}
+function aWhole(p, m){
+  return 'https://maps.apple.com/?saddr=' + enc(p[0][2]) + p.slice(1).map(e => '&daddr=' + enc(e[2])).join('') + '&dirflg=' + m;
+}
+function routeHtml(d){
+  const rt = ROUTE[d.d]; if(!rt) return '';
+  const wm = rt.m === 'r' ? 'w' : rt.m, parts = rtParts(rt.s), multi = parts.length > 1;
+  const how = rt.m === 'r' ? ' · walk' : '';
+  let bar = '';
+  parts.forEach((p, k) => {
+    const t = (multi ? ' · part ' + (k + 1) : '') + how;
+    bar += `<a class="rtbtn" href="${gWhole(p, wm)}" target="_blank" rel="noopener">Google Maps${t} ↗</a><a class="rtbtn" href="${aWhole(p, wm)}" target="_blank" rel="noopener">Apple Maps${t} ↗</a>`;
+  });
+  let n = 0, prev = null, items = '', stops = 0;
+  rt.s.forEach(e => {
+    if(e[0] === '~'){ items += `<li class="rtsep"><span></span><span>${e[1]}</span></li>`; prev = null; return; }
+    const base = e[0] === 'H' || e[0] === 'hotel';
+    if(!base){ n++; stops++; }
+    const mode = e[3] || rt.m;
+    const g = prev ? gDir(prev[2], e[2], mode) : gPin(e[2]);
+    const a = prev ? aDir(prev[2], e[2], mode) : aPin(e[2]);
+    items += `<li${base ? ' class="rtbase"' : ''}><span class="rtn">${base ? (e[0] === 'hotel' ? 'H' : '·') : n}</span><span>${e[1]}</span><span class="rtk"><a href="${g}" target="_blank" rel="noopener">Google</a><a href="${a}" target="_blank" rel="noopener">Apple</a></span></li>`;
+    prev = e;
+  });
+  const note = rt.m === 'r'
+    ? 'The buttons above show the whole day on foot. Each stop below links to the subway or walking route from the stop above it, and the first stop opens as a pin.'
+    : 'Each stop below links to directions from the stop above it, and the first stop opens as a pin. Apple Maps takes multi-stop routes on iOS 16 and later. If it shows only one stop, use the stop links.';
+  return `<div class="rtbar">${bar}</div><details class="rt"><summary>Stop by stop · ${stops} stops</summary><ol class="rtl">${items}</ol><p class="rtnote">${note}</p></details>`;
 }
 const firstDayFor = {};
 const routeOwner = {};
@@ -689,7 +756,7 @@ function renderPlan(){
     if(d.drive) chips += `<span class="chip drive">${d.drive.t}</span>`;
     if(d.tags && d.tags.indexOf('stars') >= 0) chips += '<span class="chip stars">Stargazing</span>';
     if(d.tags && d.tags.indexOf('dinner') >= 0) chips += '<span class="chip dinner">Sunnyvale dinner · your pick</span>';
-    const link = gmUrl(d.gm);
+    const link = gmUrl(d.gm), rtx = routeHtml(d);
     h += `<article class="day c-${d.leg}" id="day-${i}" data-i="${i}">
       <div class="dt"><span class="wd">${wd}</span><span class="dd">${dd}</span><span class="mo">${mo}</span></div>
       <div class="db">
@@ -699,7 +766,7 @@ function renderPlan(){
         ${d.eat ? `<p class="eat"><b>EAT</b>${d.eat}</p>` : ''}
         ${d.film ? `<p class="film"><b>FILM</b>${d.film}</p>` : ''}
         ${d.note ? `<p class="note"><b>CHECK</b>${d.note}</p>` : ''}
-        ${link ? `<a class="mapl" href="${link}" target="_blank" rel="noopener">Open in Google Maps ↗</a>` : ''}
+        ${rtx || (link ? `<a class="mapl" href="${link}" target="_blank" rel="noopener">Open in Google Maps ↗</a>` : '')}
       </div></article>`;
   });
   $('#plan').innerHTML = h;
@@ -827,7 +894,7 @@ function overlap(a, b, pad){
 }
 /* Greedy label placement for the Manhattan map: tries each side of a pin, then moves the label farther out
    with a leader line, and keeps the first spot that clears every pin and every label already placed. */
-function manLayout(g, u, vb, tagOn){
+function manLayout(g, u, vb, tagOn, labelOn){
   const H = g.pl.hotel; if(!H) return null;
   const pad = 2 * u, rects = [], own = {};
   const ids = Object.keys(g.pl).filter(id => GEO.places[id].k !== 'idea' && inBox(g.pl[id], vb, 0));
@@ -837,6 +904,7 @@ function manLayout(g, u, vb, tagOn){
   const order = ids.slice().sort((a, b) => (a === 'hotel' ? -1 : b === 'hotel' ? 1 : dist(a) - dist(b)));
   const out = {};
   order.forEach(id => {
+    if(labelOn && !labelOn(id)) return;
     const p = g.pl[id], meta = GEO.places[id];
     const tag = tagOn(id) ? tagFor(id, u) : null;
     const w = Math.max(meta.s.length * 6.9 * u, tag ? tag.length * 6.4 * u : 0), h = (tag ? 27 : 15) * u;
@@ -906,7 +974,17 @@ function drawMap(){
   });
 
   const tagOn = id => state.dist && (id === 'hotel' || zoom || (sel && sel.stops.indexOf(id) >= 0));
-  const lay = state.map === 'man' ? manLayout(g, u, vb, tagOn) : null;
+  const labelOn = sel ? (id => id === 'hotel' || sel.stops.indexOf(id) >= 0) : null;
+  const lay = state.map === 'man' ? manLayout(g, u, vb, tagOn, labelOn) : null;
+  const badges = {};
+  if(sel && ROUTE[sel.d]){
+    let n = 0;
+    ROUTE[sel.d].s.forEach(e => { if(e[0] === '~' || e[0] === 'H' || e[0] === 'hotel') return; n++; if(e[0] && !(e[0] in badges)) badges[e[0]] = n; });
+    if(state.map === 'man'){
+      const pts = ROUTE[sel.d].s.filter(e => e[0] !== '~' && g.pl[e[0]]).map(e => g.pl[e[0]]).filter((q, i, a) => !i || q !== a[i - 1]);
+      if(pts.length > 1){ const dd = 'M' + pts.map(q => q[0] + ',' + q[1]).join(' L'); h += `<path class="rhalo" d="${dd}"/><path class="dayline c-${sel.leg}" d="${dd}"/>`; }
+    }
+  }
   if(state.map === 'man' && state.dist && g.pl.hotel){
     const Hp = g.pl.hotel;
     [1, 2, 3].filter(m => inBox(ringPos(g, m), vb, 6)).forEach(m => {
@@ -934,8 +1012,11 @@ function drawMap(){
       la = `<text class="mt" x="${a.x}" y="${a.y}" text-anchor="${a.a}" dominant-baseline="${a.b}">${meta.s}</text>`;
     }
     const r = p[2] === null ? 4 : 6;
+    const bn = badges[id];
+    if(state.map === 'man' && sel && !on && meta.k !== 'hotel'){ la = ''; lead = ''; }
     const shape = meta.k === 'hotel'
       ? `<rect class="pin" x="-9" y="-9" width="18" height="18" rx="4"/><text class="hmark" x="0" y="0.5">H</text>`
+      : bn ? `<circle class="pin" r="9"/><text class="badge" x="0" y="0.5">${bn}</text>`
       : `<circle class="pin" r="${r}"/>`;
     h += `<g class="${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${meta.n}" transform="translate(${p[0]},${p[1]}) scale(${u})"><title>${meta.n}</title><circle class="pulse" r="14"/>${lead}${shape}${la}</g>`;
   });
@@ -990,7 +1071,7 @@ function markerClick(id){
 }
 function wire(){
   $('#plan').addEventListener('click', e => {
-    if(e.target.closest('a')) return;
+    if(e.target.closest('a, summary')) return;
     const el = e.target.closest('.day'); if(!el) return;
     selectDay(+el.dataset.i);
   });
