@@ -174,6 +174,8 @@ details.rt[open] summary::before{content:"\25BE  "}
 .rtk{display:flex;gap:12px;font:500 12px var(--f-mono)}
 .rtk a{color:var(--ink);text-underline-offset:3px;padding:4px 0}
 .rtnote{margin:6px 0 0;font:400 11.5px/1.45 var(--f-body);color:var(--ink-3)}
+.rtg{margin:12px 0 2px;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.rtsm{display:block;margin-top:1px;font:400 12px/1.4 var(--f-body);color:var(--ink-3)}
 .badge{font:700 10.5px var(--f-mono);fill:var(--bg);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .dayline{fill:none;stroke:var(--c,var(--ink));stroke-width:3px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 7;vector-effect:non-scaling-stroke;pointer-events:none}
 
@@ -733,6 +735,31 @@ function routeHtml(d){
     : 'Each stop below links to directions from the stop above it, and the first stop opens as a pin. Apple Maps takes multi-stop routes on iOS 16 and later. If it shows only one stop, use the stop links.';
   return `<div class="rtbar">${bar}</div><details class="rt"><summary>Stop by stop · ${stops} stops</summary><ol class="rtl">${items}</ol><p class="rtnote">${note}</p></details>`;
 }
+const YOS_DAYS = ['2026-12-08', '2026-12-09', '2026-12-10'];
+const YOS_ALT = [
+  ['Clear and dry, which is the forecast', [
+    ['Tunnel View', 'Tunnel View, Yosemite National Park, CA', 'The first look. Go at golden hour, or at sunrise on Dec 10.'],
+    ['Bridalveil Fall', 'Bridalveil Fall, Yosemite National Park, CA', 'A short walk from the parking lot. Some water runs in winter.'],
+    ['Cook’s Meadow loop', 'Cook’s Meadow, Yosemite Valley, CA', 'Flat, with Half Dome and Yosemite Falls in view.'],
+    ['Lower Yosemite Fall', 'Lower Yosemite Fall Trailhead, Yosemite National Park, CA', 'A flat loop of about 1.6 km, close to the Lodge. The fall can be thin in winter.'],
+    ['Mirror Lake trail', 'Mirror Lake Trailhead, Yosemite National Park, CA', 'Flat, out and back to the base of Half Dome. The lake is often dry, so go for the view.'],
+    ['El Capitan Meadow, after dark', 'El Capitan Meadow, Yosemite National Park, CA', 'Stars on Dec 8 and 9, at the new moon. The El Capitan Bridge trail is closed on weekdays through December.']]],
+  ['Snow, rain or low cloud', [
+    ['Lower Yosemite Fall', 'Lower Yosemite Fall Trailhead, Yosemite National Park, CA', 'Short and close to the Lodge, fine in light snow.'],
+    ['The Ahwahnee', 'The Ahwahnee, Yosemite National Park, CA', 'A warm stop by the fire. Check the hours.'],
+    ['Valley View', 'Valley View, Yosemite National Park, CA', 'A roadside view, so no walking.'],
+    ['Valley Visitor Center', 'Yosemite Valley Visitor Center, Yosemite National Park, CA', 'Indoors, only if it is properly wet.']]],
+  ['If chains are required', [
+    ['El Portal Supercharger', 'Tesla Supercharger, 11136 CA-140, El Portal, CA', 'Charge here first, then fit the chains at the roadside before the checkpoint.']]]
+];
+function altHtml(d){
+  if(YOS_DAYS.indexOf(d.d) < 0) return '';
+  let h = '<details class="rt"><summary>If the weather changes</summary>';
+  YOS_ALT.forEach(g => {
+    h += `<p class="rtg">${g[0]}</p><ol class="rtl">` + g[1].map(x => `<li class="rtbase"><span class="rtn">·</span><span>${x[0]}<small class="rtsm">${x[2]}</small></span><span class="rtk"><a href="${gPin(x[1])}" target="_blank" rel="noopener">Google</a><a href="${aPin(x[1])}" target="_blank" rel="noopener">Apple</a></span></li>`).join('') + '</ol>';
+  });
+  return h + '<p class="rtnote">Glacier Point Road and Tioga Road are closed for the winter. For road and chain status, call (209) 372-0200 and press 1, then 1, on the morning of each day.</p></details>';
+}
 const firstDayFor = {};
 const routeOwner = {};
 DAYS.forEach((d,i) => {
@@ -756,7 +783,7 @@ function renderPlan(){
     if(d.drive) chips += `<span class="chip drive">${d.drive.t}</span>`;
     if(d.tags && d.tags.indexOf('stars') >= 0) chips += '<span class="chip stars">Stargazing</span>';
     if(d.tags && d.tags.indexOf('dinner') >= 0) chips += '<span class="chip dinner">Sunnyvale dinner · your pick</span>';
-    const link = gmUrl(d.gm), rtx = routeHtml(d);
+    const link = gmUrl(d.gm), rtx = routeHtml(d) + altHtml(d);
     h += `<article class="day c-${d.leg}" id="day-${i}" data-i="${i}">
       <div class="dt"><span class="wd">${wd}</span><span class="dd">${dd}</span><span class="mo">${mo}</span></div>
       <div class="db">
