@@ -733,7 +733,7 @@ function routeHtml(d){
   const note = rt.m === 'r'
     ? 'The buttons above show the whole day on foot. Each stop below links to the subway or walking route from the stop above it, and the first stop opens as a pin.'
     : 'Each stop below links to directions from the stop above it, and the first stop opens as a pin. Apple Maps takes multi-stop routes on iOS 16 and later. If it shows only one stop, use the stop links.';
-  return `<div class="rtbar">${bar}</div><details class="rt"><summary>Stop by stop · ${stops} stops</summary><ol class="rtl">${items}</ol><p class="rtnote">${note}</p></details>`;
+  return `<div class="rtbar">${bar}</div><details class="rt"><summary>Stop by stop · ${stops} ${stops === 1 ? 'stop' : 'stops'}</summary><ol class="rtl">${items}</ol><p class="rtnote">${note}</p></details>`;
 }
 const YOS_DAYS = ['2026-12-08', '2026-12-09', '2026-12-10'];
 const YOS_ALT = [
